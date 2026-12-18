@@ -1,10 +1,10 @@
 <!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PULS — Živý puls lidstva</title>
 <style>*{box-sizing:border-box}html,body{margin:0;height:100%;background:#01040a;color:#eaf6ff;font-family:system-ui;overflow:hidden}#wrap{position:fixed;inset:14px;border:1px solid #12384a;border-radius:22px;overflow:hidden;background:radial-gradient(circle at 55% 40%,#071827,#01040a 70%)}canvas{position:absolute;inset:0;width:100%;height:100%}.title{position:absolute;left:28px;top:22px;letter-spacing:.35em;font-size:30px;font-weight:300}.title small{display:block;letter-spacing:.12em;font-size:13px;color:#9fd8e8;margin-top:6px}.panel{position:absolute;background:rgba(3,12,20,.72);border:1px solid rgba(90,180,210,.25);border-radius:16px;padding:16px;backdrop-filter:blur(6px);font-size:14px;line-height:2}.left{left:24px;top:38%}.right{right:24px;top:24%}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:10px}.timeline{position:absolute;left:24px;right:24px;bottom:20px;height:54px;border:1px solid rgba(90,180,210,.25);border-radius:16px;background:rgba(3,12,20,.72);display:flex;align-items:center;gap:18px;padding:0 20px}.line{flex:1;height:3px;background:linear-gradient(90deg,#27d8ff,#7dffb2,#ffd166,#ff3b30);border-radius:3px;position:relative}.line:after{content:"";position:absolute;left:38%;top:-6px;width:14px;height:14px;border-radius:50%;background:#bfffe0;box-shadow:0 0 18px #7dffb2}#kyoto{position:absolute;left:26px;bottom:86px;width:120px;border-radius:14px;opacity:.92;mix-blend-mode:screen}@media(max-width:800px){.left,.right{display:none}.title{font-size:22px}#kyoto{width:80px}}</style></head>
 <body><div id="wrap"><canvas id="c"></canvas><div class="title">PULS<small>Živý puls lidstva</small></div>
-<div class="panel left">🔥 Agresivita<br>💙 Klid a bolest<br>🪙 Ekonomický tlak<br>🙂 Nálada společnosti</div>
-<div class="panel right">Právě teď<br><span class="dot" style="background:#7dffb2"></span>klid roste<br><span class="dot" style="background:#ff3b30"></span>napětí<br><span class="dot" style="background:#7aa2ff"></span>bolest</div>
-<img id="kyoto" src="kyoto.jpg" alt="Kyoto">
-<div class="timeline"><span>▶</span><div class="line"></div><span>24 hodin</span><span>7 dní</span><span>30 dní</span><span>1 rok</span></div></div>
+
+
+
+<span>24 hodin</span><span>7 dní</span><span>30 dní</span><span>1 rok</span></div></div>
 <script src="https://cdn.jsdelivr.net/npm/d3@7"></script><script src="https://cdn.jsdelivr.net/npm/topojson-client@3"></script>
 <script>
 const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');let land,countries,points=[];
@@ -24,7 +24,7 @@ function draw(){
  const path=d3.geoPath(proj,ctx);
  ctx.beginPath();path(countries);ctx.fillStyle='#06131f';ctx.fill();ctx.strokeStyle='rgba(110,210,240,.55)';ctx.lineWidth=.7;ctx.stroke();
  ctx.beginPath();path(countries);ctx.strokeStyle='rgba(110,210,240,.16)';ctx.lineWidth=.4;ctx.stroke();
- for(const p of points){const [x,y]=proj(p);const europe=p[0]>-12&&p[0]<45&&p[1]>36&&p[1]<70;
+ for(const p of points){const [x,y]=proj(p);const europe=false;
    ctx.fillStyle=europe?(((p[0]*13+p[1]*7)%10+10)%10<6.5?'rgba(255,70,70,.95)':'rgba(255,190,90,.9)'):(((p[0]*11+p[1]*5)%10+10)%10<7?'rgba(150,230,255,.85)':'rgba(255,220,150,.9)');
    ctx.beginPath();ctx.arc(x,y,europe?1.35:1.05,0,7);ctx.fill();}
  // arcs
