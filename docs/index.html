@@ -10,19 +10,19 @@
 const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');let land,countries,points=[];
 const hubs=[[-100,42],[-74,40],[-47,-15],[15,50],[37,55],[78,21],[121,31],[139,35],[151,-33],[28,-26]];
 fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(r=>r.json()).then(w=>{
- land=topojson.feature(w,w.objects.land);countries=topojson.feature(w,w.objects.countries);
- for(let lon=-178;lon<180;lon+=2.1)for(let lat=-56;lat<84;lat+=2.1){
+ land=topojson.feature(w,w.objects.land);countries={type:'FeatureCollection',features:topojson.feature(w,w.objects.countries).features.filter(f=>f.id!=='010')};
+ for(let lon=-178;lon<180;lon+=1.15)for(let lat=-56;lat<84;lat+=1.15){
    const p=[lon+(Math.random()-.5),lat+(Math.random()-.5)];
-   if(d3.geoContains(land,p))points.push(p);
+   const centers=[[-100,40,1],[-60,-15,.7],[15,50,1],[25,45,.8],[78,21,.9],[110,32,.9],[139,36,.7],[20,5,.5],[28,-27,.5],[135,-27,.4]];let prob=.04;for(const c of centers){const dx=p[0]-c[0],dy=p[1]-c[1];prob=Math.max(prob,c[2]*Math.exp(-(dx*dx+dy*dy)/450))} if(d3.geoContains(land,p)&&Math.random()<prob)points.push(p);
  }
  draw();let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(draw,250)});
 });
 function draw(){
  const r=canvas.parentElement.getBoundingClientRect(),d=devicePixelRatio||1;
  canvas.width=r.width*d;canvas.height=r.height*d;ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,r.width,r.height);
- const proj=d3.geoNaturalEarth1().fitExtent([[30,70],[r.width-30,r.height-90]],land);
+ const proj=d3.geoNaturalEarth1().fitExtent([[30,70],[r.width-30,r.height-90]],countries);
  const path=d3.geoPath(proj,ctx);
- ctx.beginPath();path(land);ctx.fillStyle='#06131f';ctx.fill();ctx.strokeStyle='rgba(110,210,240,.55)';ctx.lineWidth=.7;ctx.stroke();
+ ctx.beginPath();path(countries);ctx.fillStyle='#06131f';ctx.fill();ctx.strokeStyle='rgba(110,210,240,.55)';ctx.lineWidth=.7;ctx.stroke();
  ctx.beginPath();path(countries);ctx.strokeStyle='rgba(110,210,240,.16)';ctx.lineWidth=.4;ctx.stroke();
  for(const p of points){const [x,y]=proj(p);const europe=p[0]>-12&&p[0]<45&&p[1]>36&&p[1]<70;
    ctx.fillStyle=europe?(((p[0]*13+p[1]*7)%10+10)%10<6.5?'rgba(255,70,70,.95)':'rgba(255,190,90,.9)'):(((p[0]*11+p[1]*5)%10+10)%10<7?'rgba(150,230,255,.85)':'rgba(255,220,150,.9)');
