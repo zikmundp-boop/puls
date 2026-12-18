@@ -11,7 +11,7 @@ const canvas=document.getElementById('c'),ctx=canvas.getContext('2d');let land,c
 const hubs=[[-100,42],[-74,40],[-47,-15],[15,50],[37,55],[78,21],[121,31],[139,35],[151,-33],[28,-26]];
 fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-110m.json').then(r=>r.json()).then(w=>{
  land=topojson.feature(w,w.objects.land);countries=topojson.feature(w,w.objects.countries);
- for(let lon=-178;lon<180;lon+=1.35)for(let lat=-56;lat<84;lat+=1.35){
+ for(let lon=-178;lon<180;lon+=2.1)for(let lat=-56;lat<84;lat+=2.1){
    const p=[lon+(Math.random()-.5),lat+(Math.random()-.5)];
    if(d3.geoContains(land,p))points.push(p);
  }
